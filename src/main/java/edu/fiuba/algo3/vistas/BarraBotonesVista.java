@@ -4,9 +4,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 
-public class BarraBotonesVista {
-
-    private final VBox root;
+public class BarraBotonesVista extends VBox {
 
     private final Button botonMover;
     private final Button botonAtacar;
@@ -15,21 +13,22 @@ public class BarraBotonesVista {
 
     public BarraBotonesVista(BotonVista botonVista) {
 
-        this.root = new VBox(15);
+        super(15);
 
         this.botonMover = botonVista.crearBoton("Mover");
         this.botonAtacar = botonVista.crearBoton("Atacar");
         this.botonDeshacer = botonVista.crearBoton("Deshacer");
         this.botonFinalizarTurno = botonVista.crearBoton("Finalizar turno");
 
-        root.setAlignment(Pos.CENTER);
-        root.setPrefSize(598, 318);
-        root.setStyle("-fx-background-color: #DADADA;");
-        root.getChildren().addAll(botonMover, botonAtacar,
-                botonDeshacer, botonFinalizarTurno);
-    }
+        setAlignment(Pos.CENTER);
+        setPrefSize(598, 318);
+        setStyle("-fx-background-color: #DADADA;");
 
-    public VBox getRoot() {
-        return root;
+        getChildren().addAll(
+                botonMover,
+                botonAtacar,
+                botonDeshacer,
+                botonFinalizarTurno
+        );
     }
 }

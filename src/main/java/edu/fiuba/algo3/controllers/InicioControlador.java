@@ -39,7 +39,7 @@ public class InicioControlador {
 
         JuegoVista juegoVista = new JuegoVista(tablero);
 
-        Scene escenaJuego = new Scene(juegoVista.getRoot(), ANCHO, ALTO);
+        Scene escenaJuego = new Scene(juegoVista, ANCHO, ALTO);
 
         ventanaPrincipal.setScene(escenaJuego);
     }

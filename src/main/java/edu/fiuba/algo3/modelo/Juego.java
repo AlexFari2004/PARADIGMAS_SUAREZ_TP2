@@ -8,15 +8,14 @@ import edu.fiuba.algo3.modelo.turno.Fase;
 import edu.fiuba.algo3.modelo.turno.GestorEmergencia;
 import edu.fiuba.algo3.modelo.turno.FabricaFase;
 import edu.fiuba.algo3.modelo.turno.ControladorTurno;
-import edu.fiuba.algo3.modelo.turno.FaseJugador;
 import edu.fiuba.algo3.modelo.turno.Emergencia;
 import edu.fiuba.algo3.modelo.vek.CriterioMenorFila;
 import edu.fiuba.algo3.modelo.vek.VekIA;
-import edu.fiuba.algo3.modelo.turno.FaseJugador;
 
 import java.util.List;
 
 public class Juego {
+
     private static final int CANTIDAD_MECHS = 3;
     private static final int TURNOS_MISION = 5;
 
@@ -26,10 +25,15 @@ public class Juego {
     private final CondicionVictoria condicionVictoria;
     private final CondicionDerrota condicionDerrota;
 
-    public Juego(List<Mech> mechsElegidos, List<Posicion> posicionesIniciales,
-                 List<Emergencia> emergenciasPredefinidas) {
+    public Juego(
+            List<Mech> mechsElegidos,
+            List<Posicion> posicionesIniciales,
+            List<Emergencia> emergenciasPredefinidas) {
+
         if (mechsElegidos == null || mechsElegidos.size() != CANTIDAD_MECHS
-                || posicionesIniciales == null || posicionesIniciales.size() != CANTIDAD_MECHS) {
+                || posicionesIniciales == null
+                || posicionesIniciales.size() != CANTIDAD_MECHS) {
+
             throw new IllegalArgumentException(
                     "Se requieren exactamente 3 Mechs y 3 posiciones iniciales.");
         }
@@ -45,10 +49,15 @@ public class Juego {
 
         VekIA vekIA = new VekIA(new CriterioMenorFila());
         RegistroAtaque registrado = new RegistroAtaque();
-        GestorEmergencia gestorEmergencia = new GestorEmergencia(emergenciasPredefinidas);
-        FabricaFase fabricaFase = new FabricaFase(tablero, gestorEmergencia, registrado, vekIA);
 
-        this.controladorTurno = new ControladorTurno(fabricaFase, condicionVictoria);
+        GestorEmergencia gestorEmergencia =
+                new GestorEmergencia(emergenciasPredefinidas);
+
+        FabricaFase fabricaFase =
+                new FabricaFase(tablero, gestorEmergencia, registrado, vekIA);
+
+        this.controladorTurno =
+                new ControladorTurno(fabricaFase, condicionVictoria);
     }
 
     public Tablero obtenerTablero() {
@@ -71,11 +80,13 @@ public class Juego {
         if (terminoPartida()) {
             return;
         }
+
         controladorTurno.ejecutarFaseActual();
     }
 
     public boolean gano() {
-        return !condicionDerrota.verificarResultado(tablero) && condicionVictoria.verificarResultado(tablero);
+        return !condicionDerrota.verificarResultado(tablero)
+                && condicionVictoria.verificarResultado(tablero);
     }
 
     public boolean perdio() {
@@ -85,5 +96,5 @@ public class Juego {
     public boolean terminoPartida() {
         return gano() || perdio();
     }
-
 }
+

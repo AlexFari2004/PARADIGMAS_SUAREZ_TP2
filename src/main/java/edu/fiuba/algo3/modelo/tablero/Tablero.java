@@ -1,5 +1,7 @@
 package edu.fiuba.algo3.modelo.tablero;
 
+import edu.fiuba.algo3.modelo.Observable;
+import edu.fiuba.algo3.modelo.Observador;
 import edu.fiuba.algo3.modelo.RedElectrica;
 import edu.fiuba.algo3.modelo.ataque.Direccion;
 import edu.fiuba.algo3.modelo.errores.UnidadYaColocadaException;
@@ -13,7 +15,7 @@ import java.util.List;
 import static edu.fiuba.algo3.modelo.tablero.TipoCasilla.*;
 
 
-public class Tablero {
+public class Tablero implements Observable {
 
     private static final int FILAS = 8;
     private static final int COLUMNAS = 8;
@@ -23,6 +25,8 @@ public class Tablero {
     private final Casilla[][] casillas;
     private final RedElectrica redElectrica;
     private final GestorEmpuje gestorEmpuje;
+
+    private final List<Observador> observadores = new ArrayList<>();
 
     private static final TipoCasilla[][] TABLERO = {
             {SUELO, AGUA, SUELO, MONTANIA, SUELO, SUELO, SUELO, SUELO},
@@ -106,6 +110,8 @@ public class Tablero {
         casilla.ocupar(unidad);
         unidad.actualizarPosicion(posicion);
         unidad.registrarEn(this);
+
+        notificarObservadores();
     }
 
     public void registrarMech(Mech mech) {
@@ -158,6 +164,7 @@ public class Tablero {
     public boolean redElectricaAgotada() {
         return redElectrica.estaAgotada();
     }
+
     public void reemplazarCasilla(Posicion posicion, Casilla nuevaCasilla) {
         if (!estaDentro(posicion)) {
             throw new IllegalArgumentException(
@@ -166,5 +173,18 @@ public class Tablero {
         int fila = posicion.getFila();
         int columna = posicion.getColumna();
         casillas[fila][columna] = nuevaCasilla;
+
+        notificarObservadores();
     }
+
+    @Override
+    public void agregarObservador(Observador observador) {
+        observadores.add(observador);
+    }
+
+    @Override
+    public void notificarObservadores() {
+        observadores.forEach(Observador::actualizar);
+    }
+
 }

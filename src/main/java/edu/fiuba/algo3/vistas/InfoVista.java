@@ -6,14 +6,13 @@ import javafx.scene.control.TextArea;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-public class InfoVista {
+public class InfoVista extends VBox {
 
-    private final VBox root;
     private final TextArea anuncios;
 
     public InfoVista() {
 
-        this.root = new VBox(12);
+        super(12);
 
         Label titulo = new Label("INFORMACIÓN DE PARTIDA");
         titulo.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
@@ -37,17 +36,13 @@ public class InfoVista {
 
         VBox.setVgrow(anuncios, Priority.ALWAYS);
 
-        root.setAlignment(Pos.CENTER);
-        root.setPrefSize(598, 450);
-        root.setStyle("-fx-background-color: #DADADA; -fx-padding: 20;");
+        setAlignment(Pos.CENTER);
+        setPrefSize(598, 450);
+        setStyle("-fx-background-color: #DADADA; -fx-padding: 20;");
 
-        root.getChildren().addAll(titulo, turno, energia,
-                tituloMechs, mech1, mech2, mech3,
-                tituloRegistro, anuncios);
+        getChildren().addAll(
+                titulo, turno, energia, tituloMechs, mech1,
+                mech2, mech3, tituloRegistro, anuncios
+        );
     }
-
-    public VBox getRoot() {
-        return root;
-    }
-
 }

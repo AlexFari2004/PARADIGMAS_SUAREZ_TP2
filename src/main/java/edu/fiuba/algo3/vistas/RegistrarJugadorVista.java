@@ -13,36 +13,44 @@ import javafx.stage.Stage;
 public class RegistrarJugadorVista {
 
     private final Stage stage;
-    private final VBox root;
     private final TextField nombreJugador;
     private final Button botonIniciarPartida;
 
     public RegistrarJugadorVista(Stage ventanaInicio) {
 
         this.stage = new Stage();
+
         this.stage.initModality(Modality.APPLICATION_MODAL);
         this.stage.initOwner(ventanaInicio);
         this.stage.setResizable(false);
         this.stage.setTitle("Ingresar nombre");
 
-        this.root = new VBox(20);
-        this.root.setPadding(new Insets(20));
-        this.root.setAlignment(Pos.CENTER);
+        VBox contenido = new VBox(20);
+        contenido.setPadding(new Insets(20));
+        contenido.setAlignment(Pos.CENTER);
 
         Label descripcion = new Label("Ingrese su nombre de jugador");
 
         this.nombreJugador = new TextField();
-        this.nombreJugador.setPromptText("Nombre del jugador");
+        nombreJugador.setPromptText("Nombre del jugador");
 
         this.botonIniciarPartida = new Button("Iniciar partida");
 
-        this.botonIniciarPartida.setStyle("-fx-font-size: 18px; " + "-fx-font-weight: bold; " +
-                "-fx-background-color: #A68BC8; " + "-fx-padding: 5 20 5 20;");
+        botonIniciarPartida.setStyle(
+                "-fx-font-size: 18px; " +
+                        "-fx-font-weight: bold; " +
+                        "-fx-background-color: #A68BC8; " +
+                        "-fx-padding: 5 20 5 20;"
+        );
 
-        this.root.getChildren().addAll(descripcion, nombreJugador, botonIniciarPartida);
+        contenido.getChildren().addAll(
+                descripcion,
+                nombreJugador,
+                botonIniciarPartida
+        );
 
-        Scene scene = new Scene(root, 300, 150);
-        this.stage.setScene(scene);
+        Scene escena = new Scene(contenido, 300, 150);
+        stage.setScene(escena);
     }
 
     public void mostrarVentanaRegistro() {

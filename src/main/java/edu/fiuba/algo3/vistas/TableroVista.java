@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.vistas;
 
+import edu.fiuba.algo3.modelo.Observador;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.TipoCasilla;
@@ -11,21 +12,19 @@ import javafx.scene.layout.GridPane;
 import java.net.URL;
 import java.util.Map;
 
-public class TableroVista {
+public class TableroVista extends GridPane implements Observador {
 
     private static final int FILAS = 8;
     private static final int COLUMNAS = 8;
     private static final int TAMAÑO_CASILLA = 96;
     private static final int DIMENSION_TABLERO = 768;
 
-    private final GridPane root;
     private final Tablero tablero;
     private final Map<TipoCasilla, Image> imagenesTerrenos;
 
     public TableroVista(Tablero tablero) {
 
         this.tablero = tablero;
-        this.root = new GridPane();
 
         this.imagenesTerrenos = Map.of(
                 TipoCasilla.SUELO, obtenerImagen("/Imagenes/Suelo.png"),
@@ -35,7 +34,9 @@ public class TableroVista {
                 TipoCasilla.ACIDO, obtenerImagen("/Imagenes/Acido.png")
         );
 
-        root.setPrefSize(DIMENSION_TABLERO, DIMENSION_TABLERO);
+        setPrefSize(DIMENSION_TABLERO, DIMENSION_TABLERO);
+
+        tablero.agregarObservador(this);
 
         cargarTablero();
     }
@@ -51,6 +52,7 @@ public class TableroVista {
 
         for (int fila = 0; fila < FILAS; fila++) {
             for (int columna = 0; columna < COLUMNAS; columna++) {
+
                 Posicion posicion = new Posicion(fila, columna);
                 TipoCasilla tipo = tablero.obtenerCasilla(posicion).getTipo();
 
@@ -61,12 +63,14 @@ public class TableroVista {
                 imagenVista.setFitHeight(TAMAÑO_CASILLA);
                 imagenVista.setPreserveRatio(false);
 
-                root.add(imagenVista, columna, fila);
+                add(imagenVista, columna, fila);
             }
         }
     }
 
-    public GridPane getRoot() {
-        return root;
+    @Override
+    public void actualizar() {
+        getChildren().clear();
+        cargarTablero();
     }
 }

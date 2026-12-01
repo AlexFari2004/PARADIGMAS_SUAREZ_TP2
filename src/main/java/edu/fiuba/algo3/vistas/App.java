@@ -1,3 +1,4 @@
+
 package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.controllers.InicioControlador;
@@ -17,7 +18,7 @@ public class App extends Application {
 
         InicioVista inicioVista = new InicioVista();
 
-        Scene escenaPrincipal = new Scene(inicioVista.getRoot(), ANCHO, ALTO);
+        Scene escenaPrincipal = new Scene(inicioVista, ANCHO, ALTO);
 
         new InicioControlador(inicioVista, stage);
 

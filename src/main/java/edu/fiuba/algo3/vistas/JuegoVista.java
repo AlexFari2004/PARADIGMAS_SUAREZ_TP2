@@ -1,4 +1,3 @@
-
 package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.modelo.tablero.Tablero;
@@ -6,9 +5,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-public class JuegoVista {
-
-    private final BorderPane root;
+public class JuegoVista extends BorderPane {
 
     private final TableroVista tableroVista;
     private final BotonVista botonesVista;
@@ -16,8 +13,6 @@ public class JuegoVista {
     private final InfoVista infoVista;
 
     public JuegoVista(Tablero tablero) {
-
-        this.root = new BorderPane();
 
         this.tableroVista = new TableroVista(tablero);
         this.botonesVista = new BotonVista();
@@ -30,19 +25,15 @@ public class JuegoVista {
         panelDerecho.setMinSize(598, 768);
         panelDerecho.setMaxSize(598, 768);
 
-        infoVista.getRoot().setPrefSize(598, 450);
-        barraBotonesVista.getRoot().setPrefSize(598, 318);
+        infoVista.setPrefSize(598, 450);
+        barraBotonesVista.setPrefSize(598, 318);
 
-        panelDerecho.getChildren().addAll(infoVista.getRoot(), barraBotonesVista.getRoot());
+        panelDerecho.getChildren().addAll(infoVista, barraBotonesVista);
 
         HBox contenido = new HBox();
 
-        contenido.getChildren().addAll(tableroVista.getRoot(), panelDerecho);
+        contenido.getChildren().addAll(tableroVista, panelDerecho);
 
-        root.setCenter(contenido);
-    }
-
-    public BorderPane getRoot() {
-        return root;
+        setCenter(contenido);
     }
 }
