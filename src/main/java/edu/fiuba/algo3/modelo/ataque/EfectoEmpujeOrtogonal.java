@@ -4,7 +4,7 @@ import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 
-public class EfectoEmpujeOrtogonal implements EfectoAtaque{
+public class EfectoEmpujeOrtogonal implements EfectoAtaque {
     @Override
     public void aplicarEfecto(Direccion direccion, Posicion impacto, Tablero tablero) {
 

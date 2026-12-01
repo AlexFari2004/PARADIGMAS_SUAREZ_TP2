@@ -12,7 +12,7 @@ public class BotonVista {
         boton.setPrefHeight(45);
 
         boton.setStyle("-fx-font-size: 16px;" + "-fx-font-weight: bold;" +
-                        "-fx-background-color: #A68BC8;");
+                "-fx-background-color: #A68BC8;");
 
         return boton;
     }

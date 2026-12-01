@@ -19,7 +19,7 @@ public class FabricaFase {
     }
 
     public Fase crearFaseVek() {
-        return new FaseVek(tablero, vekIA, registrado,gestor);
+        return new FaseVek(tablero, vekIA, registrado, gestor);
     }
 
     public Fase crearFaseJugador() {

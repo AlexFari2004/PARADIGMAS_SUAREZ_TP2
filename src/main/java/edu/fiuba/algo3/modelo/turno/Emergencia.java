@@ -14,6 +14,7 @@ public class Emergencia {
         this.vekPorEmerger = vek;
         this.posicion = posicion;
     }
+
     public Posicion obtenerPosicion() {
         return posicion;
     }

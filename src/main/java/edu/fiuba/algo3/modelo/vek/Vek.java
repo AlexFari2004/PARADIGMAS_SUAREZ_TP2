@@ -26,6 +26,7 @@ public abstract class Vek extends Unidad {
         this.danio = danio;
         this.efecto = efecto;
     }
+
     public List<Posicion> casillasAlcanzables(Tablero tablero) {
         return movimiento.posicionesAlcanzables(this, tablero);
     }

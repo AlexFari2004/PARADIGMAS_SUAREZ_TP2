@@ -5,5 +5,6 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 
 public class SinEfecto implements EfectoAtaque {
     @Override
-    public void aplicarEfecto(Direccion direccion, Posicion impacto, Tablero tablero) { }
+    public void aplicarEfecto(Direccion direccion, Posicion impacto, Tablero tablero) {
+    }
 }

@@ -14,14 +14,14 @@ public class Direccion {
     }
 
     public static final Direccion ARRIBA = new Direccion(-1, 0);
-    public static final Direccion ABAJO   = new Direccion(1, 0);
-    public static final Direccion DERECHA  = new Direccion(0, 1);
+    public static final Direccion ABAJO = new Direccion(1, 0);
+    public static final Direccion DERECHA = new Direccion(0, 1);
     public static final Direccion IZQUIERDA = new Direccion(0, -1);
 
     public Posicion desplazarHacia(Posicion p) {
         return new Posicion(
-            p.getFila() + desplFila,
-            p.getColumna() + despldColumna
+                p.getFila() + desplFila,
+                p.getColumna() + despldColumna
         );
     }
 

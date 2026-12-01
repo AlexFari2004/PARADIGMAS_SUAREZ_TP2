@@ -50,6 +50,7 @@ public abstract class Casilla {
             liberar();
         }
     }
+
     public boolean detieneAtaque() {
         return estaOcupada();
     }

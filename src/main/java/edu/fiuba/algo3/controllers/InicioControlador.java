@@ -4,7 +4,6 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.vistas.InicioVista;
 import edu.fiuba.algo3.vistas.JuegoVista;
 import edu.fiuba.algo3.vistas.RegistrarJugadorVista;
-
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 

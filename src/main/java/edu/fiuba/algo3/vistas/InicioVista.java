@@ -27,7 +27,7 @@ public class InicioVista {
 
         this.botonJugar = new Button("Jugar");
         botonJugar.setStyle("-fx-background-color: #A68BC8; " + "-fx-font-size: 18px; " +
-                        "-fx-font-weight: bold; " + "-fx-padding: 10 20 10 20;");
+                "-fx-font-weight: bold; " + "-fx-padding: 10 20 10 20;");
 
         StackPane panelInicio = new StackPane(nodoImagen, botonJugar);
         StackPane.setAlignment(botonJugar, Pos.CENTER);

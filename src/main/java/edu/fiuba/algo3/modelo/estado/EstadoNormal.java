@@ -2,7 +2,7 @@ package edu.fiuba.algo3.modelo.estado;
 
 import edu.fiuba.algo3.modelo.Unidad;
 
-public class EstadoNormal implements EstadoUnidad{
+public class EstadoNormal implements EstadoUnidad {
     @Override
     public EstadoUnidad recibirDanio(Unidad unidad, int danio) {
         unidad.restarVida(danio);

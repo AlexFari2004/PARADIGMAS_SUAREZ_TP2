@@ -7,7 +7,7 @@ import edu.fiuba.algo3.modelo.tablero.TipoCasilla;
 
 import java.util.EnumSet;
 
-public class MovimientoVekTerrestre extends MovimientoVek{
+public class MovimientoVekTerrestre extends MovimientoVek {
     public MovimientoVekTerrestre(int rango) {
         super(
                 rango,

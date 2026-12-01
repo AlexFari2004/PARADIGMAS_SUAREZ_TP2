@@ -55,6 +55,7 @@ public class MovimientoMech implements Movible {
         unidad.actualizarPosicion(posicionFinal);
 
     }
+
     @Override
     public void sumergir(Unidad unidad) {
         //bloquea su ataque

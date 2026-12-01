@@ -11,6 +11,7 @@ public class Punio implements Arma {
     private final int danio;
     private final EfectoAtaque efecto;
     private final Ataque ataque = new AtaqueAdyacente();
+
     public Punio(int danio, EfectoAtaque efecto) {
         this.danio = danio;
         this.efecto = efecto;

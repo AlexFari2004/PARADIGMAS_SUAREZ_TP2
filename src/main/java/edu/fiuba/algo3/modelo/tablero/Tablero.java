@@ -35,6 +35,7 @@ public class Tablero {
             {ACIDO, EDIFICIO, SUELO, ACIDO, SUELO, SUELO, EDIFICIO, EDIFICIO}
 
     };
+
     public Tablero() {
         this(new RedElectrica());
     }
@@ -138,7 +139,9 @@ public class Tablero {
         return edificios;
     }
 
-    public boolean estaDentro(Posicion p) { return p.estaEnElTablero(FILAS, COLUMNAS); }
+    public boolean estaDentro(Posicion p) {
+        return p.estaEnElTablero(FILAS, COLUMNAS);
+    }
 
     public void empujar(Unidad unidad, Direccion direccion) {
         gestorEmpuje.empujar(unidad, direccion);
@@ -148,9 +151,11 @@ public class Tablero {
         reemplazarCasilla(posicion, TipoCasilla.SUELO.crearCasilla());
         consumirRedElectrica(1);
     }
+
     public void consumirRedElectrica(int cantidad) {
         redElectrica.consumirEnergia(cantidad);
     }
+
     public int obtenerEnergiaRedElectrica() {
         return redElectrica.obtenerEnergia();
     }
@@ -158,6 +163,7 @@ public class Tablero {
     public boolean redElectricaAgotada() {
         return redElectrica.estaAgotada();
     }
+
     public void reemplazarCasilla(Posicion posicion, Casilla nuevaCasilla) {
         if (!estaDentro(posicion)) {
             throw new IllegalArgumentException(
