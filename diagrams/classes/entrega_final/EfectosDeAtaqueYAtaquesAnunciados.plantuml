@@ -1,0 +1,49 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+interface EfectoAtaque {
+    + aplicarEfecto(Direccion, Posicion, Tablero) : void
+}
+
+class SinEfecto
+class EfectoEmpuje
+class EfectoEmpujeOrtogonal
+class EfectoContaminacion
+
+class AtaqueAnunciado {
+    - danio : int
+    + resolver(Tablero) : void
+    + obtenerPosicionImpactoActual(Tablero) : Posicion
+}
+
+class RegistroAtaque {
+    + registrar(AtaqueAnunciado) : void
+    + obtenerTodos() : List<AtaqueAnunciado>
+    + limpiar() : void
+    + estaVacio() : boolean
+    + resolverTodos(Tablero) : void
+}
+
+class Vek
+class Direccion
+class Ataque
+class Tablero
+class Posicion
+
+EfectoAtaque <|.. SinEfecto
+EfectoAtaque <|.. EfectoEmpuje
+EfectoAtaque <|.. EfectoEmpujeOrtogonal
+EfectoAtaque <|.. EfectoContaminacion
+
+AtaqueAnunciado o-- Vek
+AtaqueAnunciado *-- Direccion
+AtaqueAnunciado *-- Ataque
+AtaqueAnunciado *-- EfectoAtaque
+AtaqueAnunciado ..> Tablero
+AtaqueAnunciado ..> Posicion
+
+RegistroAtaque o-- "*" AtaqueAnunciado
+RegistroAtaque ..> Tablero
+@enduml

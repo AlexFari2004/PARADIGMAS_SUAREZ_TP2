@@ -1,0 +1,48 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+abstract class Unidad {
+    - vida : int
+    # posicion : Posicion
+    + obtenerPosicion() : Posicion
+    + obtenerVida() : int
+    + actualizarPosicion(Posicion) : void
+    + recibirDanio(int) : void
+    + contaminar() : void
+    + destruir() : void
+    + restarVida(int) : void
+    + sinVida() : boolean
+    + estaVivo() : boolean
+    + estaMuerta() : boolean
+    + sumergir() : void
+    + corroer() : void
+    + mover(Posicion, Tablero) : void
+    + {abstract} registrarEn(Tablero) : void
+    + obtenerEstado() : EstadoUnidad
+    # restaurarEstado(EstadoUnidad) : void
+}
+
+interface EstadoUnidad {
+    + recibirDanio(Unidad, int) : EstadoUnidad
+    + contaminar() : EstadoUnidad
+    + destruir() : EstadoUnidad
+    + estaVivo() : boolean
+}
+
+class EstadoNormal
+class EstadoContaminado
+class EstadoDestruido
+
+interface Movible
+class Posicion
+class Tablero
+
+Unidad *-- EstadoUnidad
+Unidad *-- Movible
+Unidad --> Posicion
+EstadoUnidad <|.. EstadoNormal
+EstadoUnidad <|.. EstadoContaminado
+EstadoUnidad <|.. EstadoDestruido
+@enduml
