@@ -11,7 +11,7 @@ public class EstadoContaminado implements EstadoUnidad {
 
     @Override
     public EstadoUnidad contaminar() {
-        return this; // Regla 3.4: no se acumula
+        return this;
     }
 
     @Override
