@@ -1,0 +1,43 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+interface Arma {
+    + atacar(Posicion, Posicion, Tablero) : void
+}
+
+class Punio {
+    - danio : int
+    + atacar(Posicion, Posicion, Tablero) : void
+}
+
+class Canion {
+    - danio : int
+    + atacar(Posicion, Posicion, Tablero) : void
+}
+
+class Artilleria {
+    - danio : int
+    + atacar(Posicion, Posicion, Tablero) : void
+}
+
+interface Ataque
+interface EfectoAtaque
+class Posicion
+class Tablero
+
+Arma <|.. Punio
+Arma <|.. Canion
+Arma <|.. Artilleria
+
+Punio *-- Ataque
+Punio *-- EfectoAtaque
+Canion *-- Ataque
+Canion *-- EfectoAtaque
+Artilleria *-- Ataque
+Artilleria *-- EfectoAtaque
+
+Arma ..> Posicion
+Arma ..> Tablero
+@enduml
