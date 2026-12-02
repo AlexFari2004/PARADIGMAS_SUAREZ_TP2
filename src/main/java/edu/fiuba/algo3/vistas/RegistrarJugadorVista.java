@@ -3,6 +3,7 @@ package edu.fiuba.algo3.vistas;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -37,8 +38,7 @@ public class RegistrarJugadorVista {
         this.botonIniciarPartida = new Button("Iniciar partida");
 
         botonIniciarPartida.setStyle(
-                "-fx-font-size: 18px; " +
-                        "-fx-font-weight: bold; " +
+                "-fx-font-size: 18px; " + "-fx-font-weight: bold; " +
                         "-fx-background-color: #A68BC8; " +
                         "-fx-padding: 5 20 5 20;"
         );
@@ -57,15 +57,24 @@ public class RegistrarJugadorVista {
         stage.showAndWait();
     }
 
-    public String getNombreJugador() {
+    public void alConfirmarNombre(Runnable accion) {
+        botonIniciarPartida.setOnAction(event -> accion.run());
+    }
+
+    public String obtenerNombre() {
         return nombreJugador.getText();
     }
 
-    public Button getBotonIniciarPartida() {
-        return botonIniciarPartida;
+    public void cerrar() {
+        stage.close();
     }
 
-    public Stage getStage() {
-        return stage;
+    public void mostrarError(String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.initOwner(stage);
+        alert.setTitle("Error");
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
     }
 }

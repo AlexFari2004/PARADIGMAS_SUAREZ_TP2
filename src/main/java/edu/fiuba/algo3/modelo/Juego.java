@@ -11,6 +11,11 @@ import edu.fiuba.algo3.modelo.turno.ControladorTurno;
 import edu.fiuba.algo3.modelo.turno.Emergencia;
 import edu.fiuba.algo3.modelo.vek.CriterioMenorFila;
 import edu.fiuba.algo3.modelo.vek.VekIA;
+import edu.fiuba.algo3.modelo.ataque.SinEfecto;
+import edu.fiuba.algo3.modelo.mech.Canion;
+import edu.fiuba.algo3.modelo.mech.Mech;
+import edu.fiuba.algo3.modelo.mech.MechCanion;
+import edu.fiuba.algo3.modelo.vek.VekAvispon;
 
 import java.util.List;
 
@@ -58,6 +63,27 @@ public class Juego {
 
         this.controladorTurno =
                 new ControladorTurno(fabricaFase, condicionVictoria);
+    }
+
+    public static Juego inicializarPartida() {
+        List<Mech> mechsIniciales = List.of(
+                new MechCanion(new Canion(1, new SinEfecto())),
+                new MechCanion(new Canion(1, new SinEfecto())),
+                new MechCanion(new Canion(1, new SinEfecto()))
+        );
+
+        List<Posicion> posicionesIniciales = List.of(
+                new Posicion(2, 2),
+                new Posicion(3, 1),
+                new Posicion(4, 2)
+        );
+
+        List<Emergencia> emergenciasIniciales = List.of(
+                new Emergencia(new VekAvispon(), new Posicion(6, 5)),
+                new Emergencia(new VekAvispon(), new Posicion(5, 6))
+        );
+
+        return new Juego(mechsIniciales, posicionesIniciales, emergenciasIniciales);
     }
 
     public Tablero obtenerTablero() {
