@@ -1,0 +1,22 @@
+@startuml
+
+package modelo <<Folder>> {
+    package ataque <<Folder>> {
+    }
+    package estado <<Folder>> {
+    }
+    package mech <<Folder>> {
+    }
+    package movimiento <<Folder>> {
+    }
+    package tablero <<Folder>> {
+    }
+    package turno <<Folder>> {
+    }
+    package unidad <<Folder>> {
+    }
+    package vek <<Folder>> {
+    }
+}
+
+@enduml

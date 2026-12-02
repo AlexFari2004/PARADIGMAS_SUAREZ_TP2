@@ -1,0 +1,15 @@
+@startuml
+
+package Vista <<Folder>> {
+    class App
+    class BarraBotonesVista
+    class BotonVista
+    class InfoVista
+    class InicioVista
+    class JuegoVista
+    class PartidaVista
+    class RegistrarJugadorVista
+    class TableroVista
+}
+
+@enduml
