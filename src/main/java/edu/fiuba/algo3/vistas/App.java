@@ -17,10 +17,10 @@ public class App extends Application {
         stage.setTitle("Into the Breach");
 
         InicioVista inicioVista = new InicioVista();
-
         Scene escenaPrincipal = new Scene(inicioVista, ANCHO, ALTO);
 
-        new InicioControlador(inicioVista, stage);
+        GestorDeEscenas gestorEscenas = new GestorDeEscenas(stage);
+        new InicioControlador(inicioVista, gestorEscenas);
 
         stage.setScene(escenaPrincipal);
         stage.setResizable(false);

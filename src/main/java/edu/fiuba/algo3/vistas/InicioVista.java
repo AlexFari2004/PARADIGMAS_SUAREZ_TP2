@@ -1,4 +1,3 @@
-
 package edu.fiuba.algo3.vistas;
 
 import javafx.geometry.Pos;
@@ -42,7 +41,7 @@ public class InicioVista extends VBox {
         getChildren().add(panelInicio);
     }
 
-    public Button getBotonJugar() {
-        return botonJugar;
+    public void alJugar(Runnable accion) {
+        botonJugar.setOnAction(event -> accion.run());
     }
 }
