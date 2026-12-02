@@ -1,0 +1,90 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+abstract class Vek {
+    - danio : int
+    + casillasAlcanzables(Tablero) : List<Posicion>
+    + mover(Tablero, Posicion) : void
+    + anunciarAtaque(Direccion) : AtaqueAnunciado
+    + previsualizarImpactoDesde(Posicion, Direccion, Tablero) : Posicion
+    + registrarEn(Tablero) : void
+}
+
+class VekAvispon
+class VekLuciernaga
+class VekSaltador
+
+interface CriterioEmpate {
+    + comparar(Posicion, Posicion) : int
+}
+
+class CriterioMenorFila
+class CriterioMenorColumna
+
+class VekIA {
+    + tomarDecision(Vek, Tablero, RegistroAtaque) : void
+}
+
+class ControladorTurno {
+    - TURNOS_MISION : int = 5
+    - turnosCompletados : int
+    + obtenerFaseActual() : Fase
+    + obtenerTurnoActual() : int
+    + ejecutarFaseActual() : void
+    + completarTurno() : void
+}
+
+abstract class Fase {
+    # finalizada : boolean
+    + {abstract} ejecutar() : void
+    + estaFinalizada() : boolean
+    + {abstract} avanzar(FabricaFase, ControladorTurno) : Fase
+}
+
+class FaseVek
+class FaseJugador
+class FaseResolucion
+class FaseEmergencia
+class FabricaFase
+class GestorEmergencia
+class Emergencia
+
+class Unidad
+class Ataque
+class EfectoAtaque
+class MovimientoVek
+class RegistroAtaque
+class Tablero
+
+Unidad <|-- Vek
+Vek <|-- VekAvispon
+Vek <|-- VekLuciernaga
+Vek <|-- VekSaltador
+Vek *-- MovimientoVek
+Vek *-- Ataque
+Vek *-- EfectoAtaque
+
+CriterioEmpate <|.. CriterioMenorFila
+CriterioEmpate <|.. CriterioMenorColumna
+VekIA *-- CriterioEmpate
+VekIA ..> Vek
+VekIA ..> RegistroAtaque
+VekIA ..> Tablero
+
+Fase <|-- FaseVek
+Fase <|-- FaseJugador
+Fase <|-- FaseResolucion
+Fase <|-- FaseEmergencia
+ControladorTurno *-- Fase
+ControladorTurno o-- FabricaFase
+FabricaFase ..> Fase : crea
+FaseVek --> VekIA
+FaseVek --> RegistroAtaque
+FaseVek --> GestorEmergencia
+FaseResolucion --> RegistroAtaque
+FaseEmergencia --> GestorEmergencia
+GestorEmergencia o-- "*" Emergencia
+Emergencia ..> Tablero
+@enduml
