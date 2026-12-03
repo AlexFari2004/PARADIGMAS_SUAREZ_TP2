@@ -9,6 +9,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
+import java.util.List;
 import java.util.Observer;
 
 public class InfoVista extends VBox implements Observador {
@@ -20,6 +21,7 @@ public class InfoVista extends VBox implements Observador {
     private final Label turno;
     private final Label energia;
     private final VBox contenedorMechs;
+    private int eventosMostrados = 0;
 
     public InfoVista(Juego juego) {
         super(12);
@@ -90,6 +92,11 @@ public class InfoVista extends VBox implements Observador {
                     new Label("Mech " + numeroMech + " - Vida: " + mech.obtenerVida())
             );
             numeroMech++;
+        }
+        List<String> eventos = juego.obtenerEventosRegistrados();
+        while (eventosMostrados < eventos.size()) {
+            agregarAnuncio(eventos.get(eventosMostrados));
+            eventosMostrados++;
         }
 
         if (juego.gano()) {

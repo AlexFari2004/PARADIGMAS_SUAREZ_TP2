@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.modelo.vek;
 
+import edu.fiuba.algo3.modelo.RegistroEvento;
 import edu.fiuba.algo3.modelo.ataque.RegistroAtaque;
 import edu.fiuba.algo3.modelo.ataque.Direccion;
 import edu.fiuba.algo3.modelo.mech.Mech;
@@ -16,9 +17,16 @@ import java.util.stream.Collectors;
 public class VekIA {
 
     private final CriterioEmpate criterio;
+    private final RegistroEvento registro;
 
     public VekIA(CriterioEmpate criterio) {
         this.criterio = criterio;
+        this.registro = new RegistroEvento();
+    }
+
+    public VekIA(CriterioEmpate criterio, RegistroEvento registro) {
+        this.criterio = criterio;
+        this.registro = registro;
     }
 
     public void tomarDecision(Vek vek, Tablero tablero, RegistroAtaque registroAtaque) {
@@ -45,7 +53,7 @@ public class VekIA {
 
     private List<Posicion> obtenerCandidatasOrdenadas(Vek vek, Tablero tablero) {
         List<Posicion> candidatas = new ArrayList<>();
-        candidatas.add(vek.obtenerPosicion()); // Quedarse quieto también es válido
+        candidatas.add(vek.obtenerPosicion());
         candidatas.addAll(vek.casillasAlcanzables(tablero));
         candidatas.sort(criterio::comparar);
         return candidatas;
@@ -64,6 +72,7 @@ public class VekIA {
                 if (tablero.estaDentro(impacto) && objetivos.contains(impacto)) {
                     vek.mover(tablero, candidata);
                     anuncios.registrar(vek.anunciarAtaque(direccion));
+                    registro.registrarIntencionVek(vek.obtenerPosicion(), candidata);
                     return true;
                 }
             }
@@ -90,6 +99,7 @@ public class VekIA {
         }
 
         vek.mover(tablero, mejorDestino);
+        registro.registrarMovimientoVek(vek.obtenerPosicion(), mejorDestino);
     }
 
     private int distanciaMinimaAEdificios(Posicion origen, Set<Posicion> edificios) {

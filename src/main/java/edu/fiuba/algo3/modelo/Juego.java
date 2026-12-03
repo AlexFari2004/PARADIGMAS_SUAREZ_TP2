@@ -29,6 +29,7 @@ public class Juego implements  Observable {
     private final CondicionDerrota condicionDerrota;
 
     private final List<Observador> observadores = new ArrayList<>();
+    private final RegistroEvento registro = new RegistroEvento();
 
     public Juego(
             List<Mech> mechsElegidos,
@@ -53,10 +54,10 @@ public class Juego implements  Observable {
         }
 
         VekIA vekIA = new VekIA(new CriterioMenorFila());
-        RegistroAtaque registrado = new RegistroAtaque();
+        RegistroAtaque registrado = new RegistroAtaque(registro);
 
         GestorEmergencia gestorEmergencia =
-                new GestorEmergencia(emergenciasPredefinidas);
+                new GestorEmergencia(emergenciasPredefinidas, registro);
 
         FabricaFase fabricaFase =
                 new FabricaFase(tablero, gestorEmergencia, registrado, vekIA);
@@ -173,14 +174,17 @@ public class Juego implements  Observable {
 
     public void moverMech(Posicion origen, Posicion destino) {
         tablero.moverMech(origen, destino);
+        registro.registrarMovimientoMech(origen, destino);
     }
 
     public void atacarDesde(Posicion origen, Posicion objetivo) {
         tablero.atacarDesde(origen, objetivo);
+        registro.registrarAtaqueMech( origen, objetivo);
     }
 
     public void deshacerMovimientoDe(Posicion posicionMech) {
         tablero.deshacerMovimientoDe(posicionMech);
+        registro.registrarDeshacerMech(posicionMech);
     }
     public boolean esMovimientoValido(Posicion origen, Posicion destino) {
         return puedeMover(origen) && tablero.esMovimientoValido(origen, destino);
@@ -199,6 +203,10 @@ public class Juego implements  Observable {
 
         tablero.notificarObservadores();
         notificarObservadores();
+    }
+
+    public List<String> obtenerEventosRegistrados() {
+        return registro.obtenerEventos();
     }
 
 }
