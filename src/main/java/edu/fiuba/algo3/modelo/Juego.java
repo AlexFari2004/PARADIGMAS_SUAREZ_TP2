@@ -10,11 +10,9 @@ import edu.fiuba.algo3.modelo.turno.GestorEmergencia;
 import edu.fiuba.algo3.modelo.turno.FabricaFase;
 import edu.fiuba.algo3.modelo.turno.ControladorTurno;
 import edu.fiuba.algo3.modelo.turno.Emergencia;
-import edu.fiuba.algo3.modelo.vek.CriterioMenorFila;
-import edu.fiuba.algo3.modelo.vek.VekIA;
+import edu.fiuba.algo3.modelo.vek.*;
 import edu.fiuba.algo3.modelo.ataque.SinEfecto;
 import edu.fiuba.algo3.modelo.mech.Mech;
-import edu.fiuba.algo3.modelo.vek.VekAvispon;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -71,19 +69,20 @@ public class Juego implements  Observable {
     public static Juego inicializarPartida() {
         List<Mech> mechsIniciales = List.of(
                 new MechCanion(new Canion(1, new SinEfecto())),
-                new MechCanion(new Canion(1, new SinEfecto())),
-                new MechCanion(new Canion(1, new SinEfecto()))
+                new MechDeArtilleria(new Artilleria(1, new SinEfecto())),
+                new MechCombate(new Punio(1, new SinEfecto()))
         );
 
         List<Posicion> posicionesIniciales = List.of(
-                new Posicion(2, 2),
+                new Posicion(2, 3),
                 new Posicion(3, 1),
-                new Posicion(4, 2)
+                new Posicion(6, 3)
         );
 
         List<Emergencia> emergenciasIniciales = List.of(
-                new Emergencia(new VekAvispon(), new Posicion(6, 5)),
-                new Emergencia(new VekAvispon(), new Posicion(5, 6))
+                new Emergencia(new VekAvispon(), new Posicion(3, 3)),
+                new Emergencia(new VekLuciernaga(), new Posicion(1, 6)),
+                new Emergencia(new VekSaltador(), new Posicion(4, 4))
         );
 
         return new Juego(mechsIniciales, posicionesIniciales, emergenciasIniciales);

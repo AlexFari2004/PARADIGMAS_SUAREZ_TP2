@@ -15,6 +15,7 @@ public class InfoVista extends VBox implements Observador {
 
     private final TextArea anuncios;
     private final Juego juego;
+    private final Label jugador;
     private final Label estadoActual;
     private final Label turno;
     private final Label energia;
@@ -25,6 +26,9 @@ public class InfoVista extends VBox implements Observador {
         this.juego = juego;
         Label titulo = new Label("INFORMACIÓN DE PARTIDA");
         titulo.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
+
+        this.jugador = new Label("Jugador: Jugador");
+        this.jugador.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;");
 
         this.estadoActual = new Label("Estado: Selecciona un Mech");
         this.estadoActual.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1A5276;");
@@ -53,11 +57,17 @@ public class InfoVista extends VBox implements Observador {
         setStyle("-fx-background-color: #DADADA; -fx-padding: 20;");
 
         getChildren().addAll(
-                titulo, estadoActual , turno , energia, tituloMechs, contenedorMechs
+                titulo, jugador, estadoActual , turno , energia, tituloMechs, contenedorMechs
                 , tituloRegistro, anuncios
         );
         this.juego.agregarObservador(this);
         actualizar();
+    }
+
+    public void setNombreJugador(String nombreJugador) {
+        if (nombreJugador != null && !nombreJugador.isBlank()) {
+            this.jugador.setText("Jugador: " + nombreJugador);
+        }
     }
 
     public void mostrarEstado(String estado) {

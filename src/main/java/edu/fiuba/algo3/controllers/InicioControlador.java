@@ -16,7 +16,7 @@ public class InicioControlador {
     private void iniciarFlujoPartida() {
         gestorDeEscenas.solicitarNombreJugador().ifPresent(nombre -> {
             Juego juego = Juego.inicializarPartida();
-            gestorDeEscenas.mostrarJuego(juego);
+            gestorDeEscenas.mostrarJuego(juego, nombre);
         });
     }
 }

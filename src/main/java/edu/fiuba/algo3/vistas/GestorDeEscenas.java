@@ -26,8 +26,9 @@ public class GestorDeEscenas {
         return controlador.obtenerNombreJugador();
     }
 
-    public void mostrarJuego(Juego juego) {
+    public void mostrarJuego(Juego juego, String nombreJugador) {
         JuegoVista juegoVista = new JuegoVista(juego);
+        juegoVista.getInfoVista().setNombreJugador(nombreJugador);
         new JuegoControlador(juego, juegoVista, ventanaPrincipal);
         Scene escenaJuego = new Scene(juegoVista, ANCHO, ALTO);
         ventanaPrincipal.setScene(escenaJuego);
