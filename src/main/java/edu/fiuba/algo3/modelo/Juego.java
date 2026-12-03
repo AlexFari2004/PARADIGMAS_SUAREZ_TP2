@@ -1,6 +1,8 @@
 package edu.fiuba.algo3.modelo;
 
 import edu.fiuba.algo3.modelo.accion.AccionJuego;
+import edu.fiuba.algo3.modelo.ataque.EfectoEmpuje;
+import edu.fiuba.algo3.modelo.ataque.EfectoEmpujeOrtogonal;
 import edu.fiuba.algo3.modelo.ataque.RegistroAtaque;
 import edu.fiuba.algo3.modelo.mech.*;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
@@ -65,9 +67,9 @@ public class Juego implements  Observable {
 
     public static Juego inicializarPartida() {
         List<Mech> mechsIniciales = List.of(
-                new MechCanion(new Canion(1, new SinEfecto())),
-                new MechDeArtilleria(new Artilleria(1, new SinEfecto())),
-                new MechCombate(new Punio(1, new SinEfecto()))
+                new MechCanion(new Canion(1, new EfectoEmpuje())),
+                new MechDeArtilleria(new Artilleria(1, new EfectoEmpujeOrtogonal())),
+                new MechCombate(new Punio(2, new EfectoEmpuje()))
         );
 
         List<Posicion> posicionesIniciales = List.of(
