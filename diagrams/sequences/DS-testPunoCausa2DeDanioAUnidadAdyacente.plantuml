@@ -1,0 +1,45 @@
+@startuml
+skinparam linetype ortho
+
+actor Test as "Test"
+participant "tablero : Tablero" as Tablero
+participant "punio : Puno" as Puno
+participant "mech : MechCombate" as Mech
+participant "vek : VekSaltador" as Vek
+participant "efectoEmpuje : EfectoEmpuje" as EfectoEmpuje
+participant "posMech : Posicion" as PosMech
+participant "posVek : Posicion" as PosVek
+participant "posEmpujado : Posicion" as PosEmpujado
+
+Test -> Tablero ** : new Tablero()
+Test -> EfectoEmpuje ** : new EfectoEmpuje()
+Test -> Punio ** : new Punio(2,EfectoEmpuje)
+Test -> Mech ** : new MechCombate(Punio)
+Test -> Vek ** : new VekLuciernaga()
+Test -> PosMech ** : new Posicion(3,3)
+Test -> PosVek ** : new Posicion(3,4)
+Test -> PosEmpujado ** : new Posicion(3,5)
+
+Test -> Tablero  : colocar(Mech, PosMech)
+Tablero -> Casilla : obtenerCasilla(PosMech)
+Casilla -> Casilla : ocupar(Mech)
+Mech -> Mech : actualizarPosicion(PosMech)
+
+Test -> Tablero  : colocar(Vek, PosVek)
+Tablero -> Casilla : obtenerCasilla(PosVek)
+Casilla -> Casilla : ocupar(Vek)
+Vek -> Vek : actualizarPosicion(PosVek)
+
+Test -> Mech : atacar(PosVek, Tablero)
+Mech -> Punio : atacar(PosVek, Tablero)
+Punio -> AtaqueAdyacente : generarAtaque(PosMech, PosVek, Tablero,2,EfectoEmpuje)
+AtaqueAdyacente -> direccion : reconocerDireccion(PosMech, PosVek)
+AtaqueAdyacente -> impacto : resolverPuntoCaida(posMech, PosVek, direccion, Tablero)
+AtaqueAdyacente -> Tablero : estaDentro(impacto)
+Tablero -> AtaqueAdyacente : true
+AtaqueAdyacente -> AtaqueAdyacente : aplicarEn(direccion, impacto, Tablero, 2, EfectoEmpuje)
+AtaqueAdyacente -> Tablero : obtenerCasilla(impacto)
+Tablero -> Casilla : recibirDanio(2 ,tablero, impacto)
+AtaqueAdyacente -> EfectoEmpuje : aplicarEfecto(direccion, impacto, Tablero)
+EfectoEmpuje -> Tablero : empujar(mech, direccion)
+@enduml
