@@ -5,11 +5,7 @@ import edu.fiuba.algo3.modelo.ataque.RegistroAtaque;
 import edu.fiuba.algo3.modelo.mech.*;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.turno.Fase;
-import edu.fiuba.algo3.modelo.turno.GestorEmergencia;
-import edu.fiuba.algo3.modelo.turno.FabricaFase;
-import edu.fiuba.algo3.modelo.turno.ControladorTurno;
-import edu.fiuba.algo3.modelo.turno.Emergencia;
+import edu.fiuba.algo3.modelo.turno.*;
 import edu.fiuba.algo3.modelo.vek.*;
 import edu.fiuba.algo3.modelo.ataque.SinEfecto;
 import edu.fiuba.algo3.modelo.mech.Mech;
@@ -53,7 +49,7 @@ public class Juego implements  Observable {
             tablero.colocar(mechsElegidos.get(i), posicionesIniciales.get(i));
         }
 
-        VekIA vekIA = new VekIA(new CriterioMenorFila());
+        VekIA vekIA = new VekIA(new CriterioMenorFila(),registro);
         RegistroAtaque registrado = new RegistroAtaque(registro);
 
         GestorEmergencia gestorEmergencia =
