@@ -27,4 +27,7 @@ public class FaseEmergencia extends Fase {
         return fabrica.crearFaseVek();
     }
 
+    @Override
+    public boolean esperarAccionJugador() { return false; }
+
 }

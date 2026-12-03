@@ -42,4 +42,14 @@ public class ControladorTurno {
         turnosCompletados++;
         condicionVictoria.registrarTurnoCompletado();
     }
+
+    public void avanzarHastaTurnoJugador() {
+        while (!faseActual.esperarAccionJugador() && turnosCompletados < TURNOS_MISION) {
+            ejecutarFaseActual();
+        }
+    }
+
+    public boolean esTurnoJugador() {
+        return faseActual.esperarAccionJugador();
+    }
 }

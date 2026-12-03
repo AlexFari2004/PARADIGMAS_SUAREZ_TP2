@@ -1,7 +1,6 @@
 package edu.fiuba.algo3.modelo.turno;
 
 public abstract class Fase {
-
     protected boolean finalizada = false;
 
     public abstract void ejecutar();
@@ -11,4 +10,6 @@ public abstract class Fase {
     }
 
     public abstract Fase avanzar(FabricaFase fabrica, ControladorTurno controlador);
+
+    public abstract boolean esperarAccionJugador();
 }

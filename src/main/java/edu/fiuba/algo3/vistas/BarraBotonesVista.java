@@ -31,4 +31,20 @@ public class BarraBotonesVista extends VBox {
                 botonFinalizarTurno
         );
     }
+
+    public Button getBotonAtacar() {
+        return botonAtacar;
+    }
+
+    public Button getBotonDeshacer() {
+        return botonDeshacer;
+    }
+
+    public Button getBotonFinalizarTurno() {
+        return botonFinalizarTurno;
+    }
+
+    public Button getBotonMover() {
+        return botonMover;
+    }
 }

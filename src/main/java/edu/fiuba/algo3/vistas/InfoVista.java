@@ -1,31 +1,43 @@
 package edu.fiuba.algo3.vistas;
 
+import edu.fiuba.algo3.modelo.Juego;
+import edu.fiuba.algo3.modelo.Observador;
+import edu.fiuba.algo3.modelo.mech.Mech;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-public class InfoVista extends VBox {
+import java.util.Observer;
+
+public class InfoVista extends VBox implements Observador {
 
     private final TextArea anuncios;
+    private final Juego juego;
+    private final Label estadoActual;
+    private final Label turno;
+    private final Label energia;
+    private final VBox contenedorMechs;
 
-    public InfoVista() {
-
+    public InfoVista(Juego juego) {
         super(12);
-
+        this.juego = juego;
         Label titulo = new Label("INFORMACIÓN DE PARTIDA");
         titulo.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
-        Label turno = new Label("Turno: 1 / 5");
-        Label energia = new Label("Energía: 5");
+        this.estadoActual = new Label("Estado: Selecciona un Mech");
+        this.estadoActual.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1A5276;");
+        this.estadoActual.setWrapText(true);
+
+        this.turno = new Label();
+        this.energia = new Label();
 
         Label tituloMechs = new Label("MECHS");
         tituloMechs.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
-        Label mech1 = new Label("Mech 1");
-        Label mech2 = new Label("Mech 2");
-        Label mech3 = new Label("Mech 3");
+        this.contenedorMechs = new VBox(6);
+        this.contenedorMechs.setAlignment(Pos.CENTER);
 
         Label tituloRegistro = new Label("Anuncios de la partida");
         tituloRegistro.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
@@ -41,8 +53,39 @@ public class InfoVista extends VBox {
         setStyle("-fx-background-color: #DADADA; -fx-padding: 20;");
 
         getChildren().addAll(
-                titulo, turno, energia, tituloMechs, mech1,
-                mech2, mech3, tituloRegistro, anuncios
+                titulo, estadoActual , turno , energia, tituloMechs, contenedorMechs
+                , tituloRegistro, anuncios
         );
+        this.juego.agregarObservador(this);
+        actualizar();
+    }
+
+    public void mostrarEstado(String estado) {
+        this.estadoActual.setText("Estado: " + estado);
+    }
+
+    public void agregarAnuncio(String mensaje) {
+        this.anuncios.appendText(mensaje + "\n");
+    }
+
+    @Override
+    public void actualizar() {
+        turno.setText("Turno: " + juego.obtenerTurnoActual() + " / " + juego.obtenerTurnosTotales());
+        energia.setText("Energía: " + juego.obtenerEnergiaActual());
+
+        contenedorMechs.getChildren().clear();
+        int numeroMech = 1;
+        for (Mech mech : juego.obtenerMechsVivos()) {
+            contenedorMechs.getChildren().add(
+                    new Label("Mech " + numeroMech + " - Vida: " + mech.obtenerVida())
+            );
+            numeroMech++;
+        }
+
+        if (juego.gano()) {
+            mostrarEstado("VICTORIA.");
+        } else if (juego.perdio()) {
+            mostrarEstado("DERROTA");
+        }
     }
 }

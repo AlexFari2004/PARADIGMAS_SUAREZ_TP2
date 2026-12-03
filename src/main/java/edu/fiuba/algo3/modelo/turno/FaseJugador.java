@@ -18,8 +18,8 @@ public class FaseJugador extends Fase {
 
     @Override
     public void ejecutar() {
-        // Nada automatico: espera las acciones del jugador.
-        finalizarTurno();
+        tablero.obtenerMechsVivos().forEach(Mech::reestablecerEstado);
+        this.finalizada = true;
     }
 
     public void mover(Mech mech, Posicion destino) {
@@ -50,4 +50,6 @@ public class FaseJugador extends Fase {
         return fabricaFase.crearFaseResolucion();
     }
 
+    @Override
+    public boolean esperarAccionJugador() { return true; }
 }

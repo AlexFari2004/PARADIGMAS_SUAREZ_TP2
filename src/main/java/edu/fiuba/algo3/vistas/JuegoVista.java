@@ -1,9 +1,13 @@
 package edu.fiuba.algo3.vistas;
 
-import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.Juego;
+import edu.fiuba.algo3.modelo.tablero.Posicion;
+import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+
+import java.util.function.Consumer;
 
 public class JuegoVista extends BorderPane {
 
@@ -12,12 +16,12 @@ public class JuegoVista extends BorderPane {
     private final BarraBotonesVista barraBotonesVista;
     private final InfoVista infoVista;
 
-    public JuegoVista(Tablero tablero) {
+    public JuegoVista(Juego juego) {
 
-        this.tableroVista = new TableroVista(tablero);
+        this.tableroVista = new TableroVista(juego.obtenerTablero());
         this.botonesVista = new BotonVista();
         this.barraBotonesVista = new BarraBotonesVista(botonesVista);
-        this.infoVista = new InfoVista();
+        this.infoVista = new InfoVista(juego);
 
         VBox panelDerecho = new VBox();
 
@@ -36,4 +40,28 @@ public class JuegoVista extends BorderPane {
 
         setCenter(contenido);
     }
+
+    public Button getBotonMover() {
+        return barraBotonesVista.getBotonMover();
+    }
+
+    public Button getBotonAtacar() {
+        return barraBotonesVista.getBotonAtacar();
+    }
+
+    public Button getBotonDeshacer() {
+        return barraBotonesVista.getBotonDeshacer();
+    }
+
+    public Button getBotonFinalizarTurno() {
+        return barraBotonesVista.getBotonFinalizarTurno();
+    }
+
+    public void setOnCasillaClick(Consumer<Posicion> accion) {
+        tableroVista.setClickEnCasilla(accion);
+    }
+    public InfoVista getInfoVista() {
+        return  infoVista;
+    }
+
 }

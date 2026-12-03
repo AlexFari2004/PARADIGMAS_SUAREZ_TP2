@@ -11,6 +11,7 @@ import javafx.scene.layout.GridPane;
 
 import java.net.URL;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class TableroVista extends GridPane implements Observador {
 
@@ -21,6 +22,8 @@ public class TableroVista extends GridPane implements Observador {
 
     private final Tablero tablero;
     private final Map<TipoCasilla, Image> imagenesTerrenos;
+
+    private Consumer<Posicion> clickEnCasilla;
 
     public TableroVista(Tablero tablero) {
 
@@ -63,6 +66,12 @@ public class TableroVista extends GridPane implements Observador {
                 imagenVista.setFitHeight(TAMAÑO_CASILLA);
                 imagenVista.setPreserveRatio(false);
 
+                imagenVista.setOnMouseClicked(event -> {
+                    if (clickEnCasilla != null) {
+                        clickEnCasilla.accept(posicion);
+                    }
+                });
+
                 add(imagenVista, columna, fila);
             }
         }
@@ -72,5 +81,9 @@ public class TableroVista extends GridPane implements Observador {
     public void actualizar() {
         getChildren().clear();
         cargarTablero();
+    }
+
+    public void setClickEnCasilla(Consumer<Posicion> clickEnCasilla) {
+        this.clickEnCasilla = clickEnCasilla;
     }
 }

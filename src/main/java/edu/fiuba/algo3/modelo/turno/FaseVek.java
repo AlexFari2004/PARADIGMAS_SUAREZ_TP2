@@ -35,4 +35,7 @@ public class FaseVek extends Fase {
         gestorEmergencia.marcarProximaEmergencia();
         finalizada = true;
     }
+
+    @Override
+    public boolean esperarAccionJugador() { return true; }
 }

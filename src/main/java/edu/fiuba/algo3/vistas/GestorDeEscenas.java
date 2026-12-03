@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.vistas;
 
+import edu.fiuba.algo3.controllers.JuegoControlador;
 import edu.fiuba.algo3.controllers.RegistrarJugadorControlador;
 import edu.fiuba.algo3.modelo.Juego;
 import javafx.scene.Scene;
@@ -26,7 +27,8 @@ public class GestorDeEscenas {
     }
 
     public void mostrarJuego(Juego juego) {
-        JuegoVista juegoVista = new JuegoVista(juego.obtenerTablero());
+        JuegoVista juegoVista = new JuegoVista(juego);
+        new JuegoControlador(juego, juegoVista, ventanaPrincipal);
         Scene escenaJuego = new Scene(juegoVista, ANCHO, ALTO);
         ventanaPrincipal.setScene(escenaJuego);
     }

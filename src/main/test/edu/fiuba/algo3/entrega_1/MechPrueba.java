@@ -13,4 +13,8 @@ public class MechPrueba extends Mech {
     protected void ejecutarAtaque(Posicion objetivo, Tablero tablero) {
         // No necesario de implementar para el proposito de los test
     }
+    @Override
+    protected boolean validarAlcanceAtaque(Posicion objetivo, Tablero tablero) {
+        return true;
+    }
 }

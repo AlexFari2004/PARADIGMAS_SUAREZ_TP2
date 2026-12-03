@@ -2,10 +2,10 @@ package edu.fiuba.algo3.modelo.mech;
 
 import edu.fiuba.algo3.modelo.errores.AccionNoPermitidaException;
 import edu.fiuba.algo3.modelo.errores.SinMovimientoParaDeshacerException;
+import edu.fiuba.algo3.modelo.movimiento.MovimientoMech;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.Unidad;
-import edu.fiuba.algo3.modelo.movimiento.Movible;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -16,9 +16,11 @@ import java.util.Set;
 abstract public class Mech extends Unidad {
     private final AccionesDisponibles acciones = new AccionesDisponibles();
     private final Deque<MovimientoRealizado> movimientosRealizados = new ArrayDeque<>();
+    private final MovimientoMech movimientoMech;
 
-    public Mech(int vida, Movible movimiento) {
+    public Mech(int vida, MovimientoMech movimiento) {
         super(vida, movimiento);
+        this.movimientoMech = movimiento;
 
         acciones.permitirAccion(Accion.MOVERSE, 1);
         acciones.permitirAccion(Accion.ATACAR, 1);
@@ -77,4 +79,33 @@ abstract public class Mech extends Unidad {
         tablero.registrarMech(this);
     }
 
+    public boolean puedeMover() {
+        return acciones.estaDisponible(Accion.MOVERSE);
+    }
+
+    public boolean puedeAtacar() {
+        return acciones.estaDisponible(Accion.ATACAR);
+    }
+
+    public boolean puedeDeshacer() {
+        return !movimientosRealizados.isEmpty() && acciones.estaDisponible(Accion.DESHACER);
+    }
+
+    public boolean esMovimientoValido(Posicion destino, Tablero tablero) {
+        return puedeMover() && this.movimientoMech.puedeMover(this, destino, tablero);
+    }
+
+    public boolean esAtaqueValido(Posicion objetivo, Tablero tablero) {
+        if (!puedeAtacar() || !objetivo.estaEnElTablero(8, 8)) {
+            return false;
+        }
+
+        if (this.posicion.equals(objetivo)) {
+            return false;
+        }
+
+        return validarAlcanceAtaque(objetivo, tablero);
+    }
+
+    protected abstract boolean validarAlcanceAtaque(Posicion objetivo, Tablero tablero);
 }

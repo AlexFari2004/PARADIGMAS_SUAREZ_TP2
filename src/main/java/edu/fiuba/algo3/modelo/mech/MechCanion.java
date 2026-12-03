@@ -16,4 +16,9 @@ public class MechCanion extends Mech {
     protected void ejecutarAtaque(Posicion destino, Tablero tablero) {
         canion.atacar(this.posicion, destino, tablero);
     }
+
+    @Override
+    protected boolean validarAlcanceAtaque(Posicion objetivo, Tablero tablero) {
+        return ( this.posicion.getFila() == objetivo.getFila() || this.posicion.getColumna() == objetivo.getColumna() );
+    }
 }

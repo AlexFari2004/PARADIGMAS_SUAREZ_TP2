@@ -16,4 +16,11 @@ public class MechDeArtilleria extends Mech {
     protected void ejecutarAtaque(Posicion destino, Tablero tablero) {
         arma.atacar(this.posicion, destino, tablero);
     }
+
+    @Override
+    protected boolean validarAlcanceAtaque(Posicion objetivo, Tablero tablero) {
+        int distancia = this.posicion.distanciaA(objetivo);
+
+        return ( this.posicion.getFila() == objetivo.getFila() || this.posicion.getColumna() == objetivo.getColumna()) && distancia >= 2;
+    }
 }

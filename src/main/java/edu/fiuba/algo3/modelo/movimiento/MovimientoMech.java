@@ -64,4 +64,21 @@ public class MovimientoMech implements Movible {
     public void corroer(Unidad unidad) {
         unidad.contaminar();
     }
+
+    public boolean puedeMover(Unidad unidad, Posicion posicionFinal, Tablero tablero) {
+        if (!posicionFinal.estaEnElTablero(FILAS, COLUMNAS)) {
+            return false;
+        }
+
+        Casilla casillaDestino = tablero.obtenerCasilla(posicionFinal);
+        if (!TRANSITABLES.contains(casillaDestino.getTipo())) {
+            return false;
+        }
+
+        if (casillaDestino.estaOcupada()) {
+            return false;
+        }
+
+        return unidad.obtenerPosicion().distanciaA(posicionFinal) <= RANGO_MOVIMIENTO;
+    }
 }

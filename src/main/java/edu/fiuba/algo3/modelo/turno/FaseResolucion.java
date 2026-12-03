@@ -24,4 +24,7 @@ public class FaseResolucion extends Fase {
     public Fase avanzar(FabricaFase fabrica, ControladorTurno controlador) {
         return fabrica.crearFaseEmergencia();
     }
+
+    @Override
+    public boolean esperarAccionJugador() { return false; }
 }

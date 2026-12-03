@@ -11,6 +11,7 @@ import edu.fiuba.algo3.modelo.vek.Vek;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static edu.fiuba.algo3.modelo.tablero.TipoCasilla.*;
 
@@ -187,4 +188,69 @@ public class Tablero implements Observable {
         observadores.forEach(Observador::actualizar);
     }
 
+
+    private Optional<Mech> buscarMechEn(Posicion posicion) {
+        if (posicion == null) {
+            return Optional.empty();
+        }
+        return obtenerMechsVivos().stream()
+                .filter(mech -> mech.obtenerPosicion().equals(posicion))
+                .findFirst();
+    }
+
+    public void moverMech(Posicion origen, Posicion destino) {
+        Mech mech = buscarMechEn(origen)
+                .orElseThrow(() -> new IllegalStateException("No hay un Mech en la posición de origen."));
+        mech.mover(destino, this);
+        notificarObservadores();
+    }
+
+    public void atacarDesde(Posicion origen, Posicion objetivo) {
+        Mech mech = buscarMechEn(origen)
+                .orElseThrow(() -> new IllegalStateException("No hay un Mech en la posición de origen."));
+        mech.atacar(objetivo, this);
+        notificarObservadores();
+    }
+
+    public void deshacerMovimientoDe(Posicion posicionMech) {
+        Mech mech = buscarMechEn(posicionMech)
+                .orElseThrow(() -> new IllegalStateException("No hay un Mech en la posición indicada."));
+        mech.deshacerMovimiento(this);
+        notificarObservadores();
+    }
+
+
+    public boolean hayMechEn(Posicion posicion) {
+        return buscarMechEn(posicion).isPresent();
+    }
+
+    public boolean puedeMoverMechEn(Posicion posicion) {
+        return buscarMechEn(posicion)
+                .map(Mech::puedeMover)
+                .orElse(false);
+    }
+
+    public boolean puedeAtacarMechEn(Posicion posicion) {
+        return buscarMechEn(posicion)
+                .map(Mech::puedeAtacar)
+                .orElse(false);
+    }
+
+    public boolean puedeDeshacerMechEn(Posicion posicion) {
+        return buscarMechEn(posicion)
+                .map(Mech::puedeDeshacer)
+                .orElse(false);
+    }
+
+    public boolean esMovimientoValido(Posicion origen, Posicion destino) {
+        return buscarMechEn(origen)
+                .map(mech -> mech.esMovimientoValido(destino, this))
+                .orElse(false);
+    }
+
+    public boolean esAtaqueValido(Posicion origen, Posicion objetivo) {
+        return buscarMechEn(origen)
+                .map(mech -> mech.esAtaqueValido(objetivo, this))
+                .orElse(false);
+    }
 }

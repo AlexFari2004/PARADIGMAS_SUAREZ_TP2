@@ -16,4 +16,8 @@ public class MechCombate extends Mech {
     protected void ejecutarAtaque(Posicion destino, Tablero tablero) {
         punio.atacar(posicion, destino, tablero);
     }
+    @Override
+    protected boolean validarAlcanceAtaque(Posicion objetivo, Tablero tablero) {
+        return this.posicion.distanciaA(objetivo) == 1;
+    }
 }

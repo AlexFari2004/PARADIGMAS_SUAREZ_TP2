@@ -34,8 +34,7 @@ public class AccionesDisponibles {
     }
 
     private void validar(Accion accion) throws AccionNoPermitidaException {
-        int accionesRestantes = restantes.getOrDefault(accion, 0);
-        if (accionesRestantes <= 0) {
+        if (!estaDisponible(accion)) {
             throw new AccionNoPermitidaException(accion);
         }
     }
@@ -47,4 +46,9 @@ public class AccionesDisponibles {
     public void reestablecerAcciones() {
         restantes.putAll(permitidas);
     }
+
+    public boolean estaDisponible(Accion accion) {
+        return restantes.getOrDefault(accion, 0) > 0;
+    }
+
 }
