@@ -4,6 +4,7 @@ import edu.fiuba.algo3.modelo.Juego;
 import edu.fiuba.algo3.modelo.accion.*;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.vistas.JuegoVista;
+import edu.fiuba.algo3.vistas.SonidoJuego;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
@@ -19,12 +20,13 @@ public class JuegoControlador {
 
     private Posicion posicionSeleccionada;
     private Consumer<Posicion> accionAlClickearTablero;
+    private SonidoJuego sonido;
 
     public JuegoControlador(Juego juego, JuegoVista vista, Stage stage) {
         this.juego = juego;
         this.vista = vista;
         this.stage = stage;
-
+        this.sonido = new SonidoJuego();
         seleccionarUnidad();
         configurarEventoHandler();
     }
@@ -53,6 +55,7 @@ public class JuegoControlador {
     }
 
     private void activarModoMover() {
+        sonido.click();
         vista.getInfoVista().mostrarEstado("Modo Mover: selecciona una casilla libre dentro del rango.");
         this.accionAlClickearTablero = destino -> {
             if (intentarMover(posicionSeleccionada, destino)) {
@@ -67,6 +70,7 @@ public class JuegoControlador {
     }
 
     private void activarModoAtacar() {
+        sonido.click();
         vista.getInfoVista().mostrarEstado("Modo Atacar: selecciona la casilla objetivo.");
         this.accionAlClickearTablero = objetivo -> {
             intentarAtacar(posicionSeleccionada, objetivo);
@@ -75,6 +79,7 @@ public class JuegoControlador {
     }
 
     private void seleccionarUnidad(Posicion posicion) {
+        sonido.click();
         if (!juego.hayMechEn(posicion)) {
             mostrarAvisoUsuario("Selecciona una casilla que tenga uno de tus Mechs.");
             return;
@@ -90,6 +95,7 @@ public class JuegoControlador {
             return false;
         }
         ejecutarAccionSegura(new AccionMover(origen, destino));
+        sonido.mechMover();
         return true;
     }
 
@@ -99,23 +105,27 @@ public class JuegoControlador {
             return;
         }
         ejecutarAccionSegura(new AccionAtacar(origen, objetivo));
+        sonido.mechAtacar();
     }
 
     private void handleDeshacer() {
         ejecutarAccionSegura(new AccionDeshacer(posicionSeleccionada));
         seleccionarUnidad();
+        sonido.click();
     }
 
     private void handleFinalizarTurno() {
         if (confirmarAccion("Finalizar turno", "¿Deseas terminar tu turno y dar paso a los enemigos?")) {
             ejecutarAccionSegura(new AccionTerminarTurno());
             seleccionarUnidad();
+            sonido.click();
         }
     }
 
     private void handleSalirJuego() {
         if (confirmarAccion("Salir de la partida", "¿Estás seguro de que deseas abandonar la partida actual?")) {
             stage.close();
+            sonido.click();
         }
     }
 
@@ -147,6 +157,7 @@ public class JuegoControlador {
     }
 
     private boolean confirmarAccion(String titulo, String pregunta) {
+        sonido.click();
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.initOwner(stage);
         alert.setTitle(titulo);
