@@ -1,0 +1,55 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+class Tablero {
+    - FILAS : int = 8
+    - COLUMNAS : int = 8
+    + obtenerCasilla(Posicion) : Casilla
+    + obtenerCasillasOrtogonales(Posicion) : List<Casilla>
+    + obtenerPosicionesOrtogonales(Posicion) : List<Posicion>
+    + colocar(Unidad, Posicion) : void
+    + registrarMech(Mech) : void
+    + registrarVek(Vek) : void
+    + obtenerMechsVivos() : List<Mech>
+    + obtenerVeks() : List<Vek>
+    + obtenerPosicionEdificios() : List<Posicion>
+    + estaDentro(Posicion) : boolean
+    + empujar(Unidad, Direccion) : void
+    + destruirEdificioEn(Posicion) : void
+    + consumirRedElectrica(int) : void
+    + obtenerEnergiaRedElectrica() : int
+    + redElectricaAgotada() : boolean
+    + reemplazarCasilla(Posicion, Casilla) : void
+}
+
+class Posicion {
+    - fila : int
+    - columna : int
+    + obtenerPosicionesOrtogonales(int, int) : List<Posicion>
+    + estaEnElTablero(int, int) : boolean
+    + distanciaA(Posicion) : int
+    + estaAlineadaCon(Posicion) : boolean
+}
+
+class GestorEmpuje {
+    - DANIO_COLISION : int = 1
+    + empujar(Unidad, Direccion) : void
+}
+
+abstract class Casilla
+class RedElectrica
+class Mech
+class Vek
+class Direccion
+
+Tablero *-- "8x8" Casilla
+Tablero *-- GestorEmpuje
+Tablero o-- RedElectrica
+Tablero o-- Mech
+Tablero o-- Vek
+Tablero ..> Posicion
+GestorEmpuje --> Tablero
+GestorEmpuje ..> Direccion
+@enduml

@@ -1,0 +1,48 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+abstract class Casilla {
+    + ocupar(Unidad) : void
+    # aplicarEfecto(Unidad) : void
+    + validarAtaqueDesdeAca() : void
+    + estaOcupada() : boolean
+    + puedeSerOcupada() : boolean
+    + liberar() : void
+    + getUnidad() : Unidad
+    + {abstract} getTipo() : TipoCasilla
+    + recibirDanio(int, Tablero, Posicion) : void
+    + detieneAtaque() : boolean
+}
+
+class Suelo
+class Agua
+class Acido
+class Edificio
+class Montania
+
+enum TipoCasilla {
+    SUELO
+    EDIFICIO
+    MONTANIA
+    AGUA
+    ACIDO
+    + crearCasilla() : Casilla
+}
+
+class Unidad
+class Tablero
+class Posicion
+
+Casilla <|-- Suelo
+Casilla <|-- Agua
+Casilla <|-- Acido
+Casilla <|-- Edificio
+Casilla <|-- Montania
+Casilla o-- Unidad
+Casilla ..> TipoCasilla
+Casilla ..> Tablero
+Casilla ..> Posicion
+TipoCasilla ..> Casilla : crea
+@enduml

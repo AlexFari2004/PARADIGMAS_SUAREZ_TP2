@@ -1,0 +1,52 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+interface Movible {
+    + mover(Unidad, Posicion, Tablero) : void
+    + sumergir(Unidad) : void
+    + corroer(Unidad) : void
+}
+
+class MovimientoMech {
+    - RANGO_MOVIMIENTO : int = 3
+    + FILAS : int = 8
+    + COLUMNAS : int = 8
+    + mover(Unidad, Posicion, Tablero) : void
+    + sumergir(Unidad) : void
+    + corroer(Unidad) : void
+}
+
+abstract class MovimientoVek {
+    + FILAS : int = 8
+    + COLUMNAS : int = 8
+    # transitables : Set<TipoCasilla>
+    # destinosValidos : Set<TipoCasilla>
+    # rangoMovimiento : int
+    + mover(Unidad, Posicion, Tablero) : void
+    # {abstract} puedeLlegar(Unidad, Posicion, Tablero) : boolean
+    # validarDestino(Posicion, Tablero) : void
+    + desplazar(Unidad, Posicion, Tablero) : void
+    + puedeMoverA(Unidad, Posicion, Tablero) : boolean
+    + posicionesAlcanzables(Unidad, Tablero) : List<Posicion>
+    # existeCaminoLibre(Unidad, Posicion, Tablero) : boolean
+}
+
+class MovimientoAvispon
+class MovimientoVekTerrestre
+
+class Unidad
+class Posicion
+class Tablero
+enum TipoCasilla
+
+Movible <|.. MovimientoMech
+Movible <|.. MovimientoVek
+MovimientoVek <|-- MovimientoAvispon
+MovimientoVek <|-- MovimientoVekTerrestre
+Movible ..> Unidad
+Movible ..> Posicion
+Movible ..> Tablero
+MovimientoVek ..> TipoCasilla
+@enduml

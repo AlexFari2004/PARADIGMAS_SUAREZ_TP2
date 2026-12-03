@@ -1,0 +1,30 @@
+@startuml
+skinparam linetype ortho
+
+actor Test as "Test"
+participant "tablero : Tablero" as Tablero
+participant "mech : MechPrueba" as Mech
+participant "movimiento : MovimientoMech" as MovimientoMech
+participant "posicionValida : Posicion" as Destino
+participant "casilla : Casilla" as Casilla
+participant "origen : Posicion" as Origen
+
+Test -> Tablero ** : new Tablero()
+Test -> Mech ** : new MechPrueba()
+Mech -> MovimientoMech  : new MovimientoMech()
+Test -> Tablero  : new colocar(Mech, ORIGEN)
+Test -> PosicionValida  : new Posicion(3,3)
+Test -> Mech : mover(posicionValida, tablero)
+Mech -> MovimientoMech : mover(this, posicionValida, tablero)
+MovimientoMech -> PosicionValida : estaEnElTablero(posicionValida)
+PosicionValida -> MovimientoMech : true
+MovimientoMech -> Casilla : new Casilla(posicionValida)
+MovimientoMech -> Casilla : estaOcupada()
+Casilla -> MovimientoMech : false
+MovimientoMech -> Mech : obtenerPosicion()
+Mech -> MovimientoMech : ORIGEN
+MovimientoMech -> Tablero : obtenerCasilla(ORIGEN).liberar()
+Tablero -> Casilla : liberar()
+MovimientoMech -> CasillaDestino : ocupar(Mech)
+MovimientoMech -> Mech : actualizarPosicion(posicionValida)
+@enduml

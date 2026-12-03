@@ -1,0 +1,8 @@
+@startuml
+
+package Controlador <<Folder>> {
+    class InicioControlador
+    class RegistrarJugadorControlador
+}
+
+@enduml

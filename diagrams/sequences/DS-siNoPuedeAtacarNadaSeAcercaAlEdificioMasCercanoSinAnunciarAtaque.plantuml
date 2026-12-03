@@ -1,0 +1,44 @@
+@startuml
+skinparam linetype ortho
+
+actor Test as "Test"
+participant "tablero : Tablero" as Tablero
+participant "registroAtaque : RegistroAtaque" as Registro
+participant "vekIA : VekIA" as IA
+participant "vek : VekSaltador" as Vek
+participant "mov : MovimientoVekTerrestre" as Mov
+participant "criterio : CriterioMenorFila" as Criterio
+
+Test -> Tablero ** : new Tablero()
+Test -> Registro ** : new RegistroAtaque()
+Test -> Criterio ** : new CriterioMenorFila()
+Test -> IA ** : new VekIA(criterio)
+Test -> Vek ** : new VekSaltador()
+
+Test -> Tablero : colocar(vek, posicionVek)
+Tablero -> Vek : actualizarPosicion(posicionVek)
+Tablero -> Vek : registrarEn(tablero)
+Vek -> Tablero : registrarVek(vek)
+
+Test -> IA : tomarDecision(vek, tablero, registroAtaque)
+IA -> Vek : obtenerPosicion()
+IA -> Vek : casillasAlcanzables(tablero)
+Vek -> Mov : posicionesAlcanzables(vek, tablero)
+Mov --> Vek : alcanzables
+Vek --> IA : alcanzables
+
+IA -> Criterio : comparar(posA, posB)
+
+IA -> IA : acercarseAEdificioMasCercano(vek, candidatas, edificios, tablero)
+IA -> Vek : mover(tablero, mejorDestino)
+Vek -> Mov : mover(vek, mejorDestino, tablero)
+Mov -> Mov : validarDestino(mejorDestino, tablero)
+Mov -> Mov : puedeLlegar(vek, mejorDestino, tablero)
+Mov -> Mov : desplazar(vek, mejorDestino, tablero)
+Mov -> Vek : actualizarPosicion(mejorDestino)
+
+Test -> Registro : resolverTodos(tablero)
+
+Test -> Vek : obtenerPosicion()
+Vek --> Test : posicionCercaAlEdificio
+@enduml

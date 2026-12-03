@@ -1,0 +1,52 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+class Juego {
+    - CANTIDAD_MECHS : int = 3
+    - TURNOS_MISION : int = 5
+    + obtenerTablero() : Tablero
+    + obtenerRedElectrica() : RedElectrica
+    + obtenerFaseActual() : Fase
+    + obtenerTurnoActual() : int
+    + avanzarFase() : void
+    + gano() : boolean
+    + perdio() : boolean
+    + terminoPartida() : boolean
+}
+
+class RedElectrica {
+    - ENERGIA_INICIAL : int = 5
+    - energia : int
+    + consumirEnergia(int) : void
+    + estaAgotada() : boolean
+    + obtenerEnergia() : int
+}
+
+interface Verificable {
+    + verificarResultado(Tablero) : boolean
+}
+
+class CondicionVictoria {
+    - totalTurnosMision : int
+    - turnosCompletados : int
+    + registrarTurnoCompletado() : void
+    + verificarResultado(Tablero) : boolean
+}
+
+class CondicionDerrota {
+    + verificarResultado(Tablero) : boolean
+}
+
+class Tablero
+class ControladorTurno
+
+Verificable <|.. CondicionVictoria
+Verificable <|.. CondicionDerrota
+Juego *-- RedElectrica
+Juego *-- Tablero
+Juego *-- ControladorTurno
+Juego *-- CondicionVictoria
+Juego *-- CondicionDerrota
+@enduml

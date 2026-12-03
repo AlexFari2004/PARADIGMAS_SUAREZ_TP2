@@ -1,0 +1,18 @@
+@startuml
+
+package Modelo <<Folder>> {
+}
+
+package Vista <<Folder>> {
+}
+
+package Controlador <<Folder>> {
+}
+
+Vista --> Modelo
+
+Vista --> Controlador
+
+Controlador --> Modelo
+
+@enduml

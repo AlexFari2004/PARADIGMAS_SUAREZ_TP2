@@ -1,0 +1,68 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam linetype ortho
+hide empty members
+
+package modelo {
+    [Juego]
+    [Unidad]
+    [RedElectrica]
+    [Verificable]
+    [CondicionVictoria]
+    [CondicionDerrota]
+
+    package estado {
+        [EstadoUnidad]
+        [EstadoNormal]
+        [EstadoContaminado]
+        [EstadoDestruido]
+    }
+
+    package tablero {
+        [Tablero]
+        [Casilla]
+        [Posicion]
+        [TipoCasilla]
+        [GestorEmpuje]
+    }
+
+    package movimiento {
+        [Movible]
+        [MovimientoMech]
+        [MovimientoVek]
+        [MovimientoAvispon]
+        [MovimientoVekTerrestre]
+    }
+
+    package ataque {
+        [Ataque]
+        [AtaqueBase]
+        [EfectoAtaque]
+        [Direccion]
+        [AtaqueAnunciado]
+        [RegistroAtaque]
+    }
+
+    package mech {
+        [Mech]
+        [Arma]
+        [AccionesDisponibles]
+        [MovimientoRealizado]
+    }
+
+    package vek {
+        [Vek]
+        [VekIA]
+        [CriterioEmpate]
+    }
+
+    package turno {
+        [ControladorTurno]
+        [FabricaFase]
+        [Fase]
+        [GestorEmergencia]
+        [Emergencia]
+    }
+}
+
+@enduml

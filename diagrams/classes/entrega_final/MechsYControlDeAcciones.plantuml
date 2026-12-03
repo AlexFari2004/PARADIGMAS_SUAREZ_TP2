@@ -1,0 +1,54 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+abstract class Mech {
+    + atacar(Posicion, Tablero) : void
+    + deshacerMovimiento(Tablero) : void
+    + reestablecerEstado() : void
+    + mover(Posicion, Tablero) : void
+    + registrarEn(Tablero) : void
+    # {abstract} ejecutarAtaque(Posicion, Tablero) : void
+}
+
+class MechCombate
+class MechCanion
+class MechDeArtilleria
+
+enum Accion {
+    MOVERSE
+    ATACAR
+    DESHACER
+}
+
+class AccionesDisponibles {
+    + permitirAccion(Accion, int) : void
+    + bloquear(Accion, Collection<Accion>) : void
+    + ejecutar(Accion, Runnable) : void
+    + reestablecerAccion(Accion) : void
+    + reestablecerAcciones() : void
+}
+
+class MovimientoRealizado <<record>> {
+    - origen : Posicion
+    - estadoPrevio : EstadoUnidad
+}
+
+class Unidad
+class Punio
+class Canion
+class Artilleria
+
+Unidad <|-- Mech
+Mech <|-- MechCombate
+Mech <|-- MechCanion
+Mech <|-- MechDeArtilleria
+Mech *-- AccionesDisponibles
+Mech *-- "*" MovimientoRealizado
+MechCombate *-- Punio
+MechCanion *-- Canion
+MechDeArtilleria *-- Artilleria
+AccionesDisponibles ..> Accion
+MovimientoRealizado --> Posicion
+@enduml

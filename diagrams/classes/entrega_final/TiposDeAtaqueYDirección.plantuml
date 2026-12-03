@@ -1,0 +1,50 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+interface Ataque {
+    + generarAtaque(Posicion, Posicion, Tablero, int, EfectoAtaque) : void
+    + generarAtaqueEnDireccion(Posicion, Direccion, Tablero, int, EfectoAtaque) : void
+    + obtenerCasillaAfectada(Posicion, Direccion, Tablero) : Posicion
+    + estimarCasillaAfectada(Posicion, Posicion, Direccion, Tablero) : Posicion
+}
+
+abstract class AtaqueBase {
+    + generarAtaque(Posicion, Posicion, Tablero, int, EfectoAtaque) : void
+    + generarAtaqueEnDireccion(Posicion, Direccion, Tablero, int, EfectoAtaque) : void
+    # resolverPuntoCaida(Posicion, Posicion, Direccion, Tablero) : Posicion
+    # {abstract} validarAlcance(Posicion, Posicion, Tablero) : void
+    + estimarCasillaAfectada(Posicion, Posicion, Direccion, Tablero) : Posicion
+}
+
+class AtaqueAdyacente
+class AtaqueParabolico
+class AtaqueRectilineo
+
+class Direccion {
+    - desplFila : int
+    - despldColumna : int
+    + {static} ARRIBA : Direccion
+    + {static} ABAJO : Direccion
+    + {static} DERECHA : Direccion
+    + {static} IZQUIERDA : Direccion
+    + desplazarHacia(Posicion) : Posicion
+    + {static} obtenerDirecciones() : List<Direccion>
+    + {static} reconocerDireccion(Posicion, Posicion) : Direccion
+}
+
+interface EfectoAtaque
+class Posicion
+class Tablero
+
+Ataque <|.. AtaqueBase
+AtaqueBase <|-- AtaqueAdyacente
+AtaqueBase <|-- AtaqueParabolico
+AtaqueBase <|-- AtaqueRectilineo
+AtaqueBase ..> Direccion
+AtaqueBase ..> EfectoAtaque
+AtaqueBase ..> Posicion
+AtaqueBase ..> Tablero
+Direccion ..> Posicion
+@enduml
